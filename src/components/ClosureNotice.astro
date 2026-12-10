@@ -1,0 +1,85 @@
+---
+// Closure notice for Thursday, 10 December 2026. It covers the page, blurs
+// what is behind it and stops the page from scrolling.
+---
+
+<div class="backdrop">
+  <section
+    class="card"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="closure-title"
+    aria-describedby="closure-text"
+  >
+    <h2 id="closure-title">
+      Heute <span>geschlossen</span>
+    </h2>
+    <div id="closure-text">
+      <p>
+        Heute Abend, Donnerstag, 10.&nbsp;Dezember, kann die Sauna aus
+        technischen Gründen nicht geheizt werden.
+      </p>
+      <p>
+        Kommende Woche, am Donnerstag, 17.&nbsp;Dezember, sind wir wie immer
+        wieder für euch da.
+      </p>
+    </div>
+  </section>
+</div>
+
+<style>
+  :global(html),
+  :global(body) {
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: var(--gutter);
+    box-sizing: border-box;
+    background: rgb(23 23 26 / 0.35);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 560px;
+    max-height: 100%;
+    overflow: auto;
+    padding: clamp(24px, 6vw, 44px);
+    background: #fff;
+    color: var(--ink);
+    border-top: 6px solid var(--red);
+    box-shadow: 0 24px 60px rgb(23 23 26 / 0.3);
+    transform: rotate(-2deg);
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(38px, 9vw, 56px);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    overflow-wrap: break-word;
+  }
+
+  span {
+    color: var(--red);
+  }
+
+  p {
+    margin: 18px 0 0;
+    font-size: clamp(18px, 4.6vw, 22px);
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+</style>
